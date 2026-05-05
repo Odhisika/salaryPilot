@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalaryPilot Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'admin_dashboard/style.css' %}">
+</head>
+<body>
+<div class="app">
+
+    <!-- Mobile Header -->
+    <div class="mobile-header">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>SalaryPilot</span>
+        </div>
+        <button class="menu-toggle" id="menu-toggle">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12h18M3 6h18M3 18h18"/>
+            </svg>
+        </button>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>SalaryPilot</span>
+        </div>
+        <nav class="nav">
+            <div class="nav-label">Core</div>
+            <a href="#" class="nav-item active" data-page="dashboard">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                Dashboard
+            </a>
+
+            <div class="nav-label">Users &amp; Finance</div>
+            <a href="#" class="nav-item" data-page="users">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                Users
+            </a>
+            <a href="#" class="nav-item" data-page="goals">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-3h5.6l.4 2h7V10z"/></svg>
+                Goals
+            </a>
+            <a href="#" class="nav-item" data-page="finance">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.85 2.29 4.12 5.5 4.83V19H10v-3.16c1.94-.42 3.5-1.68 3.5-3.61 0-.76-.17-1.31-.7-1.7-.45-.37-1.02-.57-1.97-.73z"/></svg>
+                Finance
+            </a>
+
+            <div class="nav-label">Content</div>
+            <a href="#" class="nav-item" data-page="investments">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3.5 18.49l6-6.01 4 4L22 6.92l-1.41-1.41-7.09 7.97-4-4L2 16.99z"/></svg>
+                Investments
+            </a>
+            <a href="#" class="nav-item" data-page="business">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+                Business Paths
+            </a>
+            <a href="#" class="nav-item" data-page="lessons">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                Lessons
+            </a>
+
+            <div class="nav-label">System</div>
+            <a href="#" class="nav-item" data-page="messages">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                Dynamic Messages
+            </a>
+            <a href="#" class="nav-item" data-page="chats">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                Chat Logs
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="/admin-dashboard/logout/" class="nav-item">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <header class="header">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="header-actions">
+                <span class="badge">Admin</span>
+            </div>
+        </header>
+
+        <!-- ── Dashboard Page ── -->
+        <div id="page-dashboard" class="page active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon users">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Total Users</span>
+                        <span class="stat-value" id="stat-users">–</span>
+                        <span class="stat-change positive" id="stat-users-change">+0 this month</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon revenue">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.85 2.29 4.12 5.5 4.83V19H10v-3.16c1.94-.42 3.5-1.68 3.5-3.61 0-.76-.17-1.31-.7-1.7-.45-.37-1.02-.57-1.97-.73z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Income (30d)</span>
+                        <span class="stat-value" id="stat-income">–</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon goals">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M14.4 6L14 4H5v17h2v-3h5.6l.4 2h7V10z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Active Goals</span>
+                        <span class="stat-value" id="stat-goals">–</span>
+                        <span class="stat-change positive" id="stat-goals-complete">0 completed</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon activity">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-label">Active Users (30d)</span>
+                        <span class="stat-value" id="stat-active">–</span>
+                    </div>
+                </div>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3>Currency Distribution</h3>
+                    <div class="chart-container" id="currency-chart"></div>
+                </div>
+                <div class="chart-card">
+                    <h3>Recent Activity</h3>
+                    <div class="activity-list" id="activity-list"><p class="empty">Loading...</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Users Page ── -->
+        <div id="page-users" class="page">
+            <div class="table-header">
+                <h2>Users</h2>
+                <div class="table-actions">
+                    <input type="text" class="search-input" placeholder="Search users..." id="user-search" oninput="filterTable('users-tbody', this.value)">
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>ID</th><th>Username</th><th>Email</th><th>Currency</th><th>Income</th><th>Joined</th><th>Status</th><th>Actions</th>
+                    </tr></thead>
+                    <tbody id="users-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Goals Page ── -->
+        <div id="page-goals" class="page">
+            <div class="table-header"><h2>Goals</h2></div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>ID</th><th>User</th><th>Goal Name</th><th>Target</th><th>Saved</th><th>Progress</th><th>Status</th>
+                    </tr></thead>
+                    <tbody id="goals-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Finance Page ── -->
+        <div id="page-finance" class="page">
+            <div class="finance-summary-grid">
+                <div class="finance-card income-card">
+                    <div class="finance-card-icon">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M4 10h3v7H4zm6.5-6h3v13h-3zm6.5 4h3v9h-3z"/></svg>
+                    </div>
+                    <div class="finance-card-body">
+                        <span class="stat-label">Total Income (30d)</span>
+                        <span class="stat-value" id="finance-income">–</span>
+                        <span class="finance-card-sub">Across all users</span>
+                    </div>
+                </div>
+                <div class="finance-card expense-card">
+                    <div class="finance-card-icon expense-icon">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20 10h-3V3H7v7H4l8 8 8-8zm-9 2V5h2v7h1.17L12 14.17 9.83 12H11zm-7 7h18v2H4z"/></svg>
+                    </div>
+                    <div class="finance-card-body">
+                        <span class="stat-label">Total Expenses (30d)</span>
+                        <span class="stat-value" id="finance-expenses">–</span>
+                        <span class="finance-card-sub">Across all users</span>
+                    </div>
+                </div>
+                <div class="finance-card net-card">
+                    <div class="finance-card-icon net-icon">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    </div>
+                    <div class="finance-card-body">
+                        <span class="stat-label">Net Balance (30d)</span>
+                        <span class="stat-value" id="finance-net">–</span>
+                        <span class="finance-card-sub">Income minus expenses</span>
+                    </div>
+                </div>
+                <div class="finance-card tx-card">
+                    <div class="finance-card-icon tx-icon">
+                        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    </div>
+                    <div class="finance-card-body">
+                        <span class="stat-label">Transactions (30d)</span>
+                        <span class="stat-value" id="finance-tx-count">–</span>
+                        <span class="finance-card-sub">Combined records</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid" style="margin-bottom: 28px;">
+                <div class="chart-card" style="grid-column: span 2;">
+                    <h3>Transaction Trends (Last 30 Days)</h3>
+                    <div class="chart-container" id="finance-trend-chart"></div>
+                </div>
+            </div>
+
+            <div class="section-tabs" id="finance-tabs">
+                <button class="tab-btn active" data-tab="all" onclick="filterFinance('all', this)">All</button>
+                <button class="tab-btn" data-tab="Income" onclick="filterFinance('Income', this)">Income</button>
+                <button class="tab-btn" data-tab="Expense" onclick="filterFinance('Expense', this)">Expenses</button>
+            </div>
+
+            <div class="table-header" style="margin-top:0">
+                <h2>Recent Transactions</h2>
+                <input type="text" class="search-input" placeholder="Search..." id="finance-search" oninput="filterTable('transactions-tbody', this.value)">
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>User</th><th>Type</th><th>Amount</th><th>Category / Source</th><th>Date</th>
+                    </tr></thead>
+                    <tbody id="transactions-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Investments Page ── -->
+        <div id="page-investments" class="page">
+            <div class="table-header">
+                <h2>Investment Options</h2>
+                <button class="btn btn-primary" onclick="openEditor('investments')">+ New Option</button>
+            </div>
+            <div class="content-cards-grid" id="investments-grid">
+                <!-- Cards injected by JS -->
+            </div>
+            <div class="table-container" style="margin-top:24px">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>Title</th><th>Category</th><th>Risk Level</th><th>Expected Return</th><th>Min Amount</th><th>Active</th><th>Actions</th>
+                    </tr></thead>
+                    <tbody id="investments-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Business Paths Page ── -->
+        <div id="page-business" class="page">
+            <div class="table-header">
+                <h2>Business Paths</h2>
+                <button class="btn btn-primary" onclick="openEditor('business')">+ New Path</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>Title</th><th>Category</th><th>Capital Range (USD)</th><th>Expected Income</th><th>Active</th><th>Actions</th>
+                    </tr></thead>
+                    <tbody id="business-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Lessons Page ── -->
+        <div id="page-lessons" class="page">
+            <div class="table-header">
+                <h2>Lessons</h2>
+                <button class="btn btn-primary" onclick="openEditor('lessons')">+ New Lesson</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>Title</th><th>Category</th><th>Summary</th><th>Read Time</th><th>Order</th><th>Active</th><th>Actions</th>
+                    </tr></thead>
+                    <tbody id="lessons-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Messages Page ── -->
+        <div id="page-messages" class="page">
+            <div class="table-header">
+                <h2>Dynamic Messages</h2>
+                <button class="btn btn-primary" onclick="openEditor('messages')">+ New Message</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>Message</th><th>Active</th><th>Created</th><th>Actions</th>
+                    </tr></thead>
+                    <tbody id="messages-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Chat Logs Page ── -->
+        <div id="page-chats" class="page">
+            <div class="table-header">
+                <h2>Chat Logs</h2>
+                <input type="text" class="search-input" placeholder="Search chats..." oninput="filterTable('chats-tbody', this.value)">
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr>
+                        <th>User</th><th>Role</th><th>Message</th><th>Time</th>
+                    </tr></thead>
+                    <tbody id="chats-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Universal Editor Modal -->
+<div class="modal" id="editor-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="editor-title">Edit Item</h2>
+            <button class="modal-close" onclick="closeEditor()">&times;</button>
+        </div>
+        <form id="editor-form" onsubmit="handleEditorSubmit(event)">
+            <div class="modal-body" id="editor-body"></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeEditor()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="{% static 'admin_dashboard/app.js' %}?v=1.2"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+ /home/lig/Desktop/salarypilot_v3_final/salarypilot/frontend/.dart_tool/flutter_build/eb2d04a2a44ff0c8989150b012188707/dart_build_result.json:  /home/lig/Desktop/salarypilot_v3_final/salarypilot/frontend/.dart_tool/package_config.json /home/lig/Desktop/salarypilot_v3_final/salarypilot/frontend/pubspec.yaml /home/lig/flutter/bin/cache/dart-sdk/version
